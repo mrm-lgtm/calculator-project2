@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Simple Calculator</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+  }
+  .calculator {
+    border: 1px solid #999;
+    border-radius: 10px;
+    padding: 10px;
+    width: 300px;
+  }
+  .display {
+    background-color: #eee;
+    height: 50px;
+    font-size: 24px;
+    text-align: right;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    overflow-wrap: break-word;
+  }
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+  button {
+    padding: 15px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .operator {
+    background-color: #f0ad4e;
+  }
+  .equals {
+    background-color: #5cb85c;
+    grid-column: span 2;
+  }
+  .clear {
+    background-color: #d9534f;
+  }
+</style>
+</head>
+<body>
+
+<div class="calculator">
+  <div id="display" class="display">0</div>
+  <div class="buttons">
+    <button class="clear" id="clear">CE</button>
+    <button id="percent">%</button>
+    <button id="divide" class="operator">/</button>
+    <button id="multiply" class="operator">*</button>
+
+    <button id="seven">7</button>
+    <button id="eight">8</button>
+    <button id="nine">9</button>
+    <button id="subtract" class="operator">-</button>
+
+    <button id="four">4</button>
+    <button id="five">5</button>
+    <button id="six">6</button>
+    <button id="add" class="operator">+</button>
+
+    <button id="one">1</button>
+    <button id="two">2</button>
+    <button id="three">3</button>
+    <button id="equals" class="equals">=</button>
+
+    <button id="plusMinus">+/-</button>
+    <button id="zero">0</button>
+    <button id="dot">.</button>
+  </div>
+</div>
+
+<script>
+  const display = document.getElementById('display');
+
+  let currentInput = '';
+  let previousInput = '';
+  let operation = null;
+
+  function updateDisplay() {
+    display.innerText = currentInput || '0';
+  }
+
+  function appendNumber(number) {
+    if (number === '.' && currentInput.includes('.')) return;
+    currentInput += number;
+  }
+
+  function chooseOperation(op) {
+    if (currentInput === '') return;
+    if (previousInput !== '') {
+      compute();
+    }
+    operation = op;
+    previousInput = currentInput;
+    currentInput = '';
+  }
+
+  function compute() {
+    const prev = parseFloat(previousInput);
+    const current = parseFloat(currentInput);
+    if (isNaN(prev) || isNaN(current)) return;
+
+    let result;
+    switch (operation) {
+      case '+':
+        result = prev + current;
+        break;
+      case '-':
+        result = prev - current;
+        break;
+      case '*':
+        result = prev * current;
+        break;
+      case '/':
+        if (current === 0) {
+          alert("Cannot divide by zero");
+          clear();
+          updateDisplay();
+          return;
+        }
+        result = prev / current;
+        break;
+      default:
+        return;
+    }
+    currentInput = result.toString();
+    previousInput = '';
+    operation = null;
+  }
+
+  function clear() {
+    currentInput = '';
+    previousInput = '';
+    operation = null;
+  }
+
+  
+  document.querySelectorAll('button').forEach(button => {
+    button.addEventListener('click', () => {
+      const id = button.id;
+
+      if (id === 'clear') {
+        clear();
+        updateDisplay();
+      } else if (id === 'equals') {
+        compute();
+        updateDisplay();
+      } else if (id === 'add') {
+        chooseOperation('+');
+      } else if (id === 'subtract') {
+        chooseOperation('-');
+      } else if (id === 'multiply') {
+        chooseOperation('*');
+      } else if (id === 'divide') {
+        chooseOperation('/');
+      } else if (id === 'percent') {
+        if (currentInput !== '') {
+          currentInput = (parseFloat(currentInput) / 100).toString();
+          updateDisplay();
+        }
+      } else if (id === 'plusMinus') {
+        if (currentInput !== '') {
+          currentInput = (parseFloat(currentInput) * -1).toString();
+          updateDisplay();
+        }
+      } else if (id === 'dot') {
+        if (!currentInput.includes('.')) {
+          appendNumber('.');
+        }
+        updateDisplay();
+      } else if (id === 'zero') {
+        appendNumber('0');
+        updateDisplay();
+      } else if (id === 'one') {
+        appendNumber('1');
+        updateDisplay();
+      } else if (id === 'two') {
+        appendNumber('2');
+        updateDisplay();
+      } else if (id === 'three') {
+        appendNumber('3');
+        updateDisplay();
+      } else if (id === 'four') {
+        appendNumber('4');
+        updateDisplay();
+      } else if (id === 'five') {
+        appendNumber('5');
+        updateDisplay();
+      } else if (id === 'six') {
+        appendNumber('6');
+        updateDisplay();
+      } else if (id === 'seven') {
+        appendNumber('7');
+        updateDisplay();
+      } else if (id === 'eight') {
+        appendNumber('8');
+        updateDisplay();
+      } else if (id === 'nine') {
+        appendNumber('9');
+        updateDisplay();
+      }
+    });
+  });
+
+
+  updateDisplay();
+</script>
+</body>
+</html>
